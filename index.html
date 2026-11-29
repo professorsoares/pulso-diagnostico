@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b23">
+<meta name="description" content="Diagnóstico de Excelência Operacional: identifique o nível de maturidade em processos, indicadores e produtividade e descubra por onde evoluir.">
+<title>PULSO | Diagnóstico de Excelência Operacional</title>
+<style>
+:root {
+  --ink:#14242d; --night:#101b23; --night-2:#1a303a;
+  --paper:#f7f8f4; --white:#fff; --muted:#62727a;
+  --line:#dce2e1; --lime:#d5f27a; --teal:#0f7779;
+  --sky:#d8eff0; --amber:#f9bc77; --rust:#cd7956;
+  --shadow:0 16px 60px rgba(12,35,44,.09);
+  --radius:22px;
+  font-synthesis:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #25a9a5;outline-offset:3px}
+a{color:inherit}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;align-self:start;height:100vh;background:var(--night);color:#fff;padding:38px 27px 28px;display:flex;flex-direction:column;overflow:auto}
+.brand{display:flex;gap:11px;align-items:center;text-decoration:none;user-select:none}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--lime);color:var(--night);display:grid;place-items:center}
+.brand-copy strong{display:block;font-weight:850;letter-spacing:.16em;font-size:18px}
+.brand-copy small{display:block;color:#a1b5b9;letter-spacing:.08em;font-size:10px;margin-top:4px;text-transform:uppercase}
+.sidebar-rule{height:1px;background:#31414a;margin:34px 0}
+.side-eyebrow{color:#a0b5b8;font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+.side-title{font-size:25px;line-height:1.16;margin:11px 0 15px;font-weight:750;letter-spacing:-.04em}
+.side-intro{color:#aabdc1;font-size:13px;line-height:1.75;margin:0}
+.side-by{color:#c9d8d6;font-size:12px;margin:14px 0 0}
+.side-steps{display:grid;gap:12px;margin:30px 0}
+.side-step{display:flex;gap:12px;align-items:center;color:#91a3a9;font-size:12.5px;line-height:1.25}
+.side-step .num{border:1px solid #44545b;color:#c5d2d4;width:29px;height:29px;border-radius:10px;display:grid;place-items:center;font-size:11px;flex-shrink:0;font-weight:750}
+.side-step.active{color:var(--white);font-weight:760}
+.side-step.active .num{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.side-step.complete .num{background:#2d6059;border-color:#2d6059;color:#c8ffe0}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.side-quote{padding:15px 15px 16px;border:1px solid #395059;border-radius:16px;background:#1a2b35;font-size:14px;line-height:1.55;color:#e5efec}
+.side-quote span{display:block;color:var(--lime);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px;font-weight:800}
+.side-privacy{color:#849aa0;font-size:11px;line-height:1.55;margin:18px 0 0}
+.main{min-width:0;padding:28px clamp(20px,5.2vw,82px) 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 39px;max-width:1060px}
+.topbar-left{font-size:12px;letter-spacing:.12em;font-weight:850;text-transform:uppercase;display:flex;gap:11px;align-items:center}
+.topbar-left:before{content:"";width:8px;height:8px;background:#278f86;border-radius:50%;box-shadow:0 0 0 5px #ddeddf}
+.topbar-right{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:12px}
+.topbar-right .pill{border:1px solid #dce5df;border-radius:100px;padding:8px 12px;background:#ffffffb9;font-weight:650}
+.shell{max-width:1060px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:850;color:var(--teal);display:inline-flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:19px;height:2px;background:var(--teal)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(40px,4.55vw,69px);font-weight:830;line-height:1.035;letter-spacing:-.062em;margin:20px 0 24px}
+h2{font-size:clamp(30px,3.4vw,48px);line-height:1.12;letter-spacing:-.047em;margin:12px 0 14px;font-weight:800}
+h3{font-size:19px;letter-spacing:-.025em;margin-bottom:10px}
+.lead{font-size:clamp(16px,1.45vw,19px);color:#51656c;line-height:1.7;max-width:625px;margin-bottom:30px}
+.hl{color:#087c7c}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.83fr);gap:38px;align-items:center;min-height:640px}
+.hero-copy{padding:20px 0 32px}
+.hero-copy .lead{max-width:590px}
+.kicker-row{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0 35px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #dbe3e0;background:#fff;border-radius:100px;padding:10px 12px;font-size:12px;font-weight:680;color:#415961}
+.kicker svg{color:var(--teal)}
+.btn{appearance:none;border:none;border-radius:13px;padding:16px 23px;min-height:52px;display:inline-flex;justify-content:center;align-items:center;gap:12px;font-weight:800;letter-spacing:-.005em;transition:transform .18s,box-shadow .18s,background .18s;text-align:center;font-size:14px;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn-primary{background:var(--night);color:var(--white);box-shadow:0 7px 18px rgba(16,27,35,.14)}
+.btn-primary:hover{background:#223744}
+.btn-accent{background:var(--lime);color:var(--night);box-shadow:0 8px 25px #a8cc5b3b}
+.btn-ghost{background:transparent;border:1px solid #cfdad6;color:#334c52;box-shadow:none}
+.btn-ghost:hover{background:#e9efec}
+.btn-ghost-dark{background:transparent;border:1px solid #3d5862;color:#e6f0ee}
+.btn-ghost-dark:hover{background:#1d323c}
+.btn-link{background:none;border:0;padding:6px 2px;min-height:0;color:#3f5a60;text-decoration:underline;font-weight:700;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero-meta{display:flex;gap:15px;align-items:center;margin-top:19px;font-size:12px;color:#728085;flex-wrap:wrap}
+.hero-meta svg{width:15px}
+.hero-art{height:470px;border-radius:28px;background:var(--night);position:relative;overflow:hidden;box-shadow:0 35px 85px #19364125;padding:25px}
+.hero-art:before{content:"";position:absolute;inset:-130px -180px auto auto;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(149,205,190,.24),rgba(149,205,190,0) 68%)}
+.hero-art:after{content:"";position:absolute;bottom:-160px;left:-90px;width:330px;height:330px;border:1px solid #34505a;border-radius:50%;box-shadow:0 0 0 60px #253e4b45,0 0 0 120px #233b4630}
+.art-top{display:flex;justify-content:space-between;color:#a9bfbd;font-size:11px;letter-spacing:.1em;position:relative;z-index:1}
+.art-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block;margin-right:7px}
+.art-center{position:relative;z-index:1;margin-top:39px;background:#f5f7f2;border-radius:21px;padding:23px;color:var(--night);transform:rotate(-3deg);box-shadow:0 25px 45px #040f179e}
+.art-center-head{display:flex;align-items:center;justify-content:space-between;color:#586c6d;font-size:11px;font-weight:750}
+.art-big{font-weight:880;letter-spacing:-.055em;font-size:66px;margin:7px 0 0}
+.art-big span{font-size:18px;color:#778a89;letter-spacing:0}
+.art-bars{display:grid;gap:15px;margin:7px 0 10px}
+.art-barrow{display:grid;grid-template-columns:78px 1fr 33px;align-items:center;gap:9px;font-size:11px;font-weight:750;color:#647979}
+.art-track{height:9px;border-radius:8px;background:#e2eae6;overflow:hidden}
+.art-fill{height:100%;border-radius:8px}
+.art-stamp{position:absolute;z-index:2;background:var(--lime);color:var(--night);font-size:11px;font-weight:800;right:4px;bottom:48px;transform:rotate(7deg);padding:14px 16px;border-radius:13px;box-shadow:0 10px 30px #0004}
+.fineprint{color:#6c7e82;font-size:12px;line-height:1.6}
+.trust-line{display:flex;gap:12px;align-items:center;margin-top:35px;font-size:13px;color:#52666b;max-width:640px}
+.trust-icon{width:41px;height:41px;border-radius:13px;background:var(--sky);display:grid;place-items:center;flex-shrink:0}
+.resume-banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid #cfe2d8;border-left:4px solid var(--teal);border-radius:14px;padding:14px 16px;margin:0 0 24px;max-width:600px;font-size:13px;color:#36524f}
+.resume-banner b{color:var(--ink)}
+.page-head{max-width:800px;margin-bottom:29px}
+.steps-progress{height:5px;background:#dbe5e1;border-radius:8px;overflow:hidden;margin-bottom:35px;max-width:810px}
+.steps-progress span{height:100%;display:block;background:var(--teal);border-radius:8px;transition:width .35s}
+.stack{display:grid;gap:18px}
+.card{background:#fff;border:1px solid #e3e8e4;border-radius:var(--radius);padding:clamp(20px,3.5vw,33px);box-shadow:0 7px 32px #24403b08}
+.card-title{font-size:16px;letter-spacing:-.02em;margin:0 0 4px}
+.card-sub{font-size:12px;color:#6d7f84;margin:0 0 20px;line-height:1.55}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px}
+.field{display:grid;gap:8px}
+.field.wide{grid-column:1/-1}
+.field label{font-weight:720;font-size:13px}
+.field small{font-size:11px;color:#77858b}
+.text-input{min-height:50px;width:100%;border:1px solid #dbe3e0;background:#fbfcfa;border-radius:12px;color:var(--ink);padding:13px 15px;outline:0;transition:border .15s,box-shadow .15s}
+.text-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #12929318}
+textarea.text-input{resize:vertical;min-height:96px;line-height:1.55}
+.text-input::placeholder{color:#9aa9a8}
+.qgroup{border:0;padding:0;margin:0 0 24px;min-width:0}
+.qgroup:last-child{margin-bottom:0}
+.qgroup legend{font-weight:720;font-size:13.5px;padding:0;margin-bottom:11px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{border:1px solid #d9e2df;background:#fbfcfa;border-radius:11px;padding:10px 13px;font-size:12.5px;font-weight:650;color:#3d555c;line-height:1.35;pointer-events:none;transition:.15s;display:block}
+.chip span small{display:block;font-weight:550;color:#71858a;font-size:11px;margin-top:2px}
+.chip:hover span{border-color:var(--teal)}
+.chip input:checked + span{background:var(--night);border-color:var(--night);color:#fff}
+.chip input:checked + span small{color:#c3d3d2}
+.chip input:focus-visible + span{outline:3px solid #25a9a5;outline-offset:2px}
+.section-notice{display:flex;gap:12px;padding:16px;border:1px solid #d6e7e0;background:#f0f8f3;border-radius:14px;margin-top:24px;color:#3b655d;font-size:12px;line-height:1.6;align-items:flex-start}
+.section-notice svg{flex-shrink:0;margin-top:2px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:27px}
+.actions-right{display:flex;gap:10px;flex-wrap:wrap}
+.question-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;max-width:805px;margin-bottom:20px}
+.count-bubble{background:#e8f3ea;color:#2c6555;border-radius:100px;padding:9px 13px;font-size:11px;font-weight:850;white-space:nowrap}
+.questions{display:grid;gap:15px;max-width:850px}
+.question{background:#fff;border:1px solid #e3e9e5;border-radius:19px;padding:23px 23px 19px;scroll-margin:90px}
+.question.done{border-color:#b5d2c8}
+.question-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.question-id{font-size:10px;letter-spacing:.1em;color:#66827e;border:1px solid #d5e5dd;border-radius:7px;padding:5px 8px;font-weight:850}
+.question-topic{font-size:11px;color:#7a8a8d;font-weight:740}
+.question h3{font-size:16px;line-height:1.5;letter-spacing:-.011em;font-weight:690;margin-bottom:8px;max-width:760px}
+.q-hint{font-size:12.5px;color:#6a7c80;line-height:1.55;margin:0 0 18px;max-width:760px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale-option{position:relative;min-width:0}
+.scale-option input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.scale-label{border:1px solid #dfe6e3;border-radius:12px;min-height:56px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;color:#425760;font-size:20px;font-weight:780;transition:.15s;position:relative;pointer-events:none}
+.scale-label small{color:#6f8387;font-weight:620;font-size:10px}
+.scale-option input:checked + .scale-label{background:var(--night);color:#fff;border-color:var(--night);transform:translateY(-2px)}
+.scale-option input:checked + .scale-label small{color:#c9d8d7}
+.scale-option input:focus-visible + .scale-label{outline:3px solid #25a9a5;outline-offset:2px}
+.scale-option:hover .scale-label{border-color:var(--teal)}
+.scale-guide{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 25px;font-size:11px;color:#66797e}
+.scale-guide span{background:#e9eeeb;border-radius:7px;padding:7px 9px}
+.inline-progress{color:var(--muted);font-size:12px;font-weight:680}
+.note-card{border-radius:17px;padding:22px;background:#e7f1e9;border:1px solid #c7ddcd;margin-bottom:22px;display:flex;gap:12px;align-items:flex-start}
+.note-card strong{font-size:13px}
+.note-card p{font-size:12px;color:#50645b;margin:5px 0 0;line-height:1.6}
+.reflection-grid{display:grid;gap:20px}
+.result-header{background:var(--night);border-radius:25px;color:#fff;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.result-header:after{content:"";position:absolute;right:-80px;top:-180px;width:420px;height:420px;border:1px solid #314c55;border-radius:50%;box-shadow:0 0 0 80px #243f482c,0 0 0 160px #233c462c}
+.result-header > *{position:relative;z-index:1}
+.result-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);font-weight:830}
+.result-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(180px,.8fr);align-items:center;gap:20px}
+.result-header h2{font-size:clamp(30px,3.7vw,52px);margin:15px 0}
+.result-header p{font-size:14px;line-height:1.65;color:#c6d5d5;max-width:530px}
+.level-tag{display:inline-flex;background:#ffffff18;border:1px solid #ffffff30;border-radius:100px;padding:9px 13px;font-size:12px;font-weight:720;color:#eaf6ef}
+.gap-line{font-size:12.5px;color:#d8e8a6;margin:14px 0 0;max-width:530px;line-height:1.55}
+.donut{--value:0;position:relative;width:min(100%,208px);aspect-ratio:1;border-radius:50%;margin:auto;background:conic-gradient(var(--lime) calc(var(--value)*1%), #334c54 0)}
+.donut:after{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--night)}
+.donut-center{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center strong{font-size:55px;letter-spacing:-.055em}
+.donut-center small{font-size:11px;letter-spacing:.08em;color:#b0c7c4;text-transform:uppercase}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}
+.pillar-result{background:#fff;border:1px solid #e2e8e3;padding:22px;border-radius:19px}
+.pillar-result .icon-box{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#e9f4f2;color:#237875;margin-bottom:18px}
+.pillar-result:nth-child(2) .icon-box{background:#fff1e3;color:#b57336}
+.pillar-result:nth-child(3) .icon-box{background:#edf0ff;color:#596cb1}
+.pillar-result h3{font-size:15px;margin:0}
+.pillar-result .metric{font-size:38px;font-weight:850;letter-spacing:-.065em;margin:12px 0 8px}
+.pillar-result .metric span{font-size:16px;font-weight:600;color:#83908f}
+.meter{height:8px;border-radius:7px;background:#e6eeeb;overflow:hidden}
+.meter-fill{height:100%;border-radius:7px;background:var(--teal)}
+.pillar-result:nth-child(2) .meter-fill{background:#d89e5b}
+.pillar-result:nth-child(3) .meter-fill{background:#7287cb}
+.pillar-meta{font-size:11px;font-weight:760;color:#617875;margin-top:11px;line-height:1.5}
+.result-detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;margin:18px 0}
+.info-panel{background:#fff;border:1px solid #e2e8e3;border-radius:19px;padding:25px}
+.info-panel.soft{background:#eaf2eb;border-color:#d4e3d6}
+.label-mini{text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-size:10px;font-weight:820;display:block;margin-bottom:12px}
+.info-panel h3{font-size:20px;letter-spacing:-.035em;margin-bottom:12px}
+.info-panel p{font-size:13px;color:#52666c;line-height:1.65;margin-bottom:11px}
+.info-panel .callout{background:#fff;padding:15px;border-radius:12px;border:1px solid #dbe9dc;font-weight:710;font-size:13px;line-height:1.6;color:#213e39}
+.echo-quote{border-left:3px solid #b9d8c8;padding:2px 0 2px 12px;margin:0 0 12px}
+.echo-quote small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6a8580;font-weight:800;margin-bottom:3px}
+.echo-quote p{margin:0;color:#253f3b;font-size:13.5px;overflow-wrap:anywhere}
+.priority-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.priority-pill{padding:8px 11px;border-radius:8px;background:#d9eee3;color:#26594c;font-size:12px;font-weight:750}
+.items-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item-row{border:1px solid #e6ece8;background:#fafcf9;border-radius:13px;padding:14px 15px}
+.item-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.item-pillar{font-size:11px;color:#6f8285;font-weight:740}
+.item-score{margin-left:auto;font-size:11px;font-weight:800;border-radius:7px;padding:4px 8px;background:#f2e6dc;color:#8a4f2b}
+.item-score.s2{background:#f6efd9;color:#7a5d17}
+.item-score.s3,.item-score.s4{background:#dcefe4;color:#22614f}
+.item-text{font-size:13px;color:#2c4247;line-height:1.55;margin:0}
+.item-action{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#245a50;background:#eaf4ee;border-radius:9px;padding:10px 11px;margin:10px 0 0;line-height:1.55}
+.item-action svg{flex-shrink:0;margin-top:2px}
+.action-plan{background:#fff;border:1px solid #e2e8e3;border-radius:19px;padding:26px;margin:18px 0}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.plan-item{padding:18px;border:1px solid #e6eae6;background:#f9fbf8;border-radius:13px}
+.plan-item span{font-size:10px;font-weight:830;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+.plan-item h4{font-size:14px;letter-spacing:-.02em;margin:11px 0 8px}
+.plan-item p{font-size:12px;color:#627177;line-height:1.6;margin:0}
+.cta-box{background:var(--night);color:#fff;border-radius:22px;padding:clamp(24px,3.6vw,36px);margin:18px 0;position:relative;overflow:hidden}
+.cta-box:after{content:"";position:absolute;left:-120px;bottom:-200px;width:380px;height:380px;border:1px solid #2f4a53;border-radius:50%;box-shadow:0 0 0 70px #22394326}
+.cta-box > *{position:relative;z-index:1}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:28px;align-items:center}
+.cta-eyebrow{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:830;display:block;margin-bottom:10px}
+.cta-box h3{font-size:clamp(22px,2.4vw,29px);line-height:1.2;letter-spacing:-.035em;margin:0 0 12px}
+.cta-box p{font-size:13.5px;color:#c4d4d4;line-height:1.65;margin:0}
+.cta-actions{display:grid;gap:10px}
+.cta-actions .btn{width:100%}
+.cta-note{font-size:11.5px!important;color:#93aaad!important;line-height:1.55!important;margin-top:2px!important}
+.mentor-card{display:flex;gap:12px;align-items:center;margin-top:20px;padding:12px;border:1px solid #2e4751;border-radius:14px;background:#16262f;max-width:420px}
+.mentor-photo{width:48px;height:48px;border-radius:13px;object-fit:cover;flex-shrink:0;background:var(--lime);color:var(--night);display:grid;place-items:center;font-weight:850;font-size:16px}
+.mentor-card strong{display:block;font-size:14px}
+.mentor-card small{display:block;font-size:11.5px;color:#a9bdbf;margin-top:3px;line-height:1.45}
+.send-box{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #cfe2d8;border-left:4px solid var(--teal);border-radius:16px;padding:20px 22px;margin:18px 0}
+.send-box > div > b{font-size:14.5px}
+.send-box p{font-size:13px;color:#4f6469;line-height:1.6;margin:6px 0 0}
+.send-box .btn{margin-top:14px}
+.send-icon{width:38px;height:38px;border-radius:12px;background:#e9f1ee;color:#3d5f5a;display:grid;place-items:center;flex-shrink:0}
+.send-icon.ok{background:#d6f0dc;color:#1d5f3a}
+.send-icon.warn{background:#f8e8d6;color:#8a4f1d}
+.consent-card .check-row{margin-top:10px;font-size:13px;color:#2f474c}
+.consent-details{font-size:11.5px!important;color:#6a7c80!important;line-height:1.6!important;margin:10px 0 0!important}
+.consent-details a{color:#0d5f61}
+.export-box{background:#e4eddf;border:1px solid #d0dfcd;padding:28px;border-radius:20px;margin-top:18px}
+.export-box h3{margin:0 0 9px;font-size:21px}
+.export-box p{font-size:13px;color:#536960;line-height:1.65;max-width:750px}
+.export-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.check-row{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.6;color:#536961;margin-top:17px;max-width:800px}
+.check-row input{margin-top:3px;accent-color:var(--teal)}
+.footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #dfe6e1;padding-top:18px;margin-top:36px;font-size:11px;color:#73858b;line-height:1.5}
+.toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,30px);background:var(--night);color:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 12px 30px #0003;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
+.toast.visible{transform:translate(-50%,0);opacity:1}
+.hidden{display:none!important}
+.print-only{display:none}
+@media(max-width:1100px){
+ .layout{grid-template-columns:225px minmax(0,1fr)}
+ .sidebar{padding:29px 21px}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero-art{height:300px;max-width:550px;width:100%;margin:auto}
+ .art-center{margin-top:11px;max-width:370px;margin-left:auto;margin-right:auto}
+ .art-stamp{bottom:22px;right:22px}
+ .hero-copy{padding:10px 0 0}
+ .cta-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .layout{display:block}
+ .sidebar{position:relative;height:auto;overflow:visible;padding:17px 19px;display:block}
+ .sidebar .sidebar-rule,.sidebar .side-eyebrow,.sidebar .side-title,.sidebar .side-intro,.sidebar .side-by,.sidebar .side-steps,.sidebar .sidebar-bottom{display:none}
+ .brand-mark{width:35px;height:35px}
+ .brand-copy strong{font-size:16px}
+ .main{padding:22px 16px 38px}
+ .topbar{margin-bottom:25px}
+ .topbar-right{font-size:10px}
+ .topbar-right .pill{padding:7px 10px}
+ h1{font-size:clamp(42px,9vw,62px)}
+ .hero{gap:8px}
+ .hero-art{height:320px}
+ .art-center{max-width:330px}
+ .field-grid,.result-detail,.result-layout{grid-template-columns:1fr}
+ .field.wide{grid-column:auto}
+ .results-grid{grid-template-columns:1fr}
+ .pillar-result{display:grid;grid-template-columns:45px 1fr 80px;gap:0 14px;align-items:center;padding:17px}
+ .pillar-result .icon-box{grid-row:1/4;margin:0}
+ .pillar-result .metric{font-size:29px;margin:0;text-align:right;grid-column:3;grid-row:1}
+ .pillar-result h3{grid-column:2;grid-row:1}
+ .pillar-result .meter{grid-column:2/4;margin-top:12px}
+ .pillar-result .pillar-meta{grid-column:2/4;margin:8px 0 0}
+ .result-header{padding:27px}
+ .result-layout .donut{width:166px}
+ .result-header h2{font-size:36px}
+ .plan-grid{grid-template-columns:1fr}
+ .actions{align-items:stretch}
+ .actions .btn{flex:1}
+ .actions-right{width:100%}
+ .actions-right .btn{flex:1}
+ .export-actions .btn{flex:1 1 100%}
+ .footer{display:block}
+ .footer span{display:block;margin-bottom:9px}
+}
+@media(max-width:450px){
+ .scale{gap:5px}
+ .question{padding:17px 13px}
+ .scale-label{min-height:52px;font-size:17px}
+ .scale-label small{font-size:8.5px;letter-spacing:-.03em}
+ .hero-art{height:295px;padding:18px}
+ .art-center{padding:16px}
+ .art-stamp{font-size:10px}
+ .art-big{font-size:52px}
+ .topbar-left{font-size:10px}
+ .kicker-row{gap:7px}
+ .kicker{font-size:11px}
+ .btn{padding:14px 15px}
+ .chip span{font-size:12px;padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}
+ .layout{display:block}
+ .sidebar,.topbar,.no-print,.export-box,.footer,.btn{display:none!important}
+ .print-only{display:block}
+ .main{padding:0}
+ .shell{max-width:100%}
+ .result-header{background:#f0f4ef!important;color:#14242d!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
+ .result-header p{color:#53615c}
+ .result-eyebrow{color:#18675f}
+ .gap-line{color:#3c5a2a}
+ .level-tag{color:#1a3933;border-color:#aaa}
+ .donut{background:#eef4e7;border:12px solid #708c65}
+ .donut:after{background:#eef4e7}
+ .donut-center strong,.donut-center small{color:#14242d}
+ .results-grid,.result-detail,.action-plan,.item-row{break-inside:avoid}
+ .result-detail{gap:10px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+
+/* ==========================================================================
+   CONFIGURAÇÃO — preencha antes de enviar o diagnóstico para líderes reais.
+   Campos vazios são ignorados com segurança.
+   ========================================================================== */
+const CONFIG={
+ mentor:{
+  name:"Bruno Soares",       // Ex.: "Fulano de Tal"
+  headline:"Mentor de excelência em Processos e Transformação Digital · 26 anos liderando operações",   // Ex.: "Mentor de excelência operacional · 15 anos liderando operações"
+  photo:""       // Opcional: endereço https:// de uma foto quadrada
+ },
+ whatsapp:"5521967876699",       // Só números, com DDI e DDD. Ex.: "5511999999999"
+ email:"professorsoares@gmail.com",          // Ex.: "contato@seudominio.com.br"
+ schedulingUrl:"",  // Opcional: link https:// da sua agenda (Calendly, Google Agenda etc.)
+ envio:{
+  endpointUrl:"",   // URL do App da Web do Google Apps Script (termina em /exec). Vazio = envio automático desligado.
+  privacyUrl:""     // Opcional: link https:// do seu aviso de privacidade completo.
+ },
+ cta:{
+  eyebrow:"Próximo passo · Conversa de devolutiva",
+  title:"Quer transformar este mapa em um plano de 90 dias?",
+  text:"Em uma conversa de devolutiva, analisamos juntos as suas respostas, investigamos as causas por trás das notas e definimos as três primeiras ações para a sua operação, tudo com base em uma metodologia.",
+  scheduleLabel:"Agendar minha conversa"
+ }
+};
+
+const SCHEMA="1.1", QUESTIONNAIRE_VERSION="1.1", MODEL_VERSION="1.1";
+const STORE_KEY="pulso_diagnostico_estado";
+/* Faixas de maturidade (em % da pontuação máxima).
+   v1.1: o nível corresponde à média das respostas arredondada —
+   média 0–1,49 → Inicial · 1,5–2,49 → Em estruturação · 2,5–3,49 → Estruturado · 3,5–4 → Em evolução contínua.
+   Para voltar às faixas da v1.0, use [25,50,75]. Mantenha o mesmo valor no painel do avaliador. */
+const LEVEL_CUTS=[37.5,62.5,87.5];
+const LEVELS=[
+ {num:1,name:"Inicial",desc:"Práticas pouco definidas, que dependem de iniciativas isoladas ou de pessoas específicas."},
+ {num:2,name:"Em estruturação",desc:"Práticas importantes já existem, mas ainda são parciais ou inconsistentes."},
+ {num:3,name:"Estruturado",desc:"Rotinas e padrões são praticados com regularidade, com oportunidades relevantes de evolução."},
+ {num:4,name:"Em evolução contínua",desc:"Práticas sistemáticas, acompanhadas e melhoradas continuamente."}
+];
+const labels=["Inexistente","Inicial","Parcial","Consistente","Sistemático"];
+const definitions=[
+ "Não fazemos isso.",
+ "Acontece de modo pontual ou informal.",
+ "Existe, mas é inconsistente ou limitado.",
+ "É praticado regularmente, com poucas falhas.",
+ "É aplicado, acompanhado e melhorado continuamente."
+];
+const icons={
+ arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+ back:'<path d="m15 18-6-6 6-6"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ chart:'<path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/>',
+ flow:'<rect x="2" y="3" width="8" height="6" rx="2"/><rect x="14" y="15" width="8" height="6" rx="2"/><path d="M10 6h5a3 3 0 0 1 3 3v6M8 9v6a3 3 0 0 0 3 3h3"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>',
+ refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a8 8 0 0 1 13-3l2 6M4 12l2 6a8 8 0 0 0 13-3"/>',
+ print:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
+ spark:'<path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Zm7 14v5m-2.5-2.5h5"/>',
+ shield:'<path d="m12 22-1.7-.8C5.5 19 4 15.3 4 11V5l8-3 8 3v6c0 4.3-1.5 8-6.3 10.2L12 22Z"/><path d="m9 12 2 2 4-4"/>',
+ pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
+ chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+ star:'<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z"/>'
+};
+function ico(n,size=18){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[n]||icons.spark}</svg>`;}
+
+const pillars=[
+ {key:"processes",name:"Processos",short:"Estrutura e padronização",icon:"flow",intro:"Como a operação está organizada e como os processos evoluem.",questions:[
+  {id:"P01",topic:"Clareza",text:"Os processos críticos da minha área estão identificados e têm suas etapas essenciais claramente definidas.",
+   hint:"Ex.: existe um passo a passo, fluxograma ou checklist dos processos que mais impactam clientes, prazos ou custos.",
+   action:"Liste os 3 processos que mais impactam clientes ou custos e escreva, para o principal, onde começa, onde termina e as 5 a 7 etapas essenciais."},
+  {id:"P02",topic:"Padronização",text:"As pessoas envolvidas conhecem suas responsabilidades e executam as principais atividades com critérios padronizados.",
+   hint:"Ex.: duas pessoas diferentes fazem a mesma atividade do mesmo jeito e sabem quem responde por cada etapa.",
+   action:"Escolha a atividade com mais variação entre pessoas e crie um checklist de uma página com o padrão mínimo e o responsável por cada etapa."},
+  {id:"P03",topic:"Tratamento de problemas",text:"Identificamos e tratamos causas de falhas, gargalos e retrabalho, em vez de apenas corrigir problemas isolados.",
+   hint:"Ex.: quando um erro se repete, a equipe investiga a causa e muda o processo, em vez de só corrigir o caso.",
+   action:"Na próxima falha que se repetir, reúna a equipe por 20 minutos e pergunte “por quê?” até chegar a uma causa que dependa do processo."},
+  {id:"P04",topic:"Melhoria contínua",text:"Revisamos periodicamente nossos processos e verificamos se as mudanças implementadas trouxeram melhorias.",
+   hint:"Ex.: há momentos marcados para revisar processos e conferir se uma mudança realmente funcionou.",
+   action:"Marque uma revisão quinzenal de 30 minutos para um processo e compare um indicador antes e depois de cada mudança."}
+ ]},
+ {key:"indicators",name:"Indicadores",short:"Visibilidade e gestão",icon:"chart",intro:"Como você mede, interpreta e usa dados para tomar decisões.",questions:[
+  {id:"I01",topic:"Métricas",text:"Temos indicadores definidos para acompanhar os resultados mais importantes da operação.",
+   hint:"Ex.: prazo de entrega, retrabalho, satisfação do cliente, custo por unidade, produção por pessoa.",
+   action:"Defina até 3 indicadores que respondam: “estamos entregando o que prometemos, no prazo e com o custo esperado?”"},
+  {id:"I02",topic:"Confiabilidade",text:"Os indicadores utilizados possuem critérios claros de cálculo, responsáveis e fontes de dados confiáveis.",
+   hint:"Ex.: todos sabem como cada número é calculado, de onde vêm os dados e quem os atualiza.",
+   action:"Crie uma ficha para cada indicador principal: fórmula, fonte dos dados, responsável, frequência de atualização e meta."},
+  {id:"I03",topic:"Rotina de análise",text:"Os resultados são analisados em uma rotina regular, com comparação a metas ou referências relevantes.",
+   hint:"Ex.: uma reunião semanal ou mensal para comparar os números com a meta ou com o período anterior.",
+   action:"Crie um ritual semanal de 20 minutos para olhar os números contra a meta, sempre no mesmo dia e horário."},
+  {id:"I04",topic:"Decisões",text:"Usamos os dados dos indicadores para priorizar ações, acompanhar decisões e corrigir desvios.",
+   hint:"Ex.: um desvio no indicador gera uma ação com responsável e prazo, que é acompanhada depois.",
+   action:"Em cada reunião de resultados, saia com no máximo 3 ações ligadas a desvios, cada uma com responsável e prazo."}
+ ]},
+ {key:"productivity",name:"Produtividade",short:"Eficiência e resultados",icon:"target",intro:"Como a equipe transforma tempo, recursos e capacidade em entregas.",questions:[
+  {id:"T01",topic:"Prioridades",text:"Nossa equipe conhece as entregas prioritárias e os resultados esperados de seu trabalho.",
+   hint:"Ex.: cada pessoa sabe o que é prioridade na semana e como o resultado do seu trabalho será avaliado.",
+   action:"Combine com a equipe as 3 entregas prioritárias do mês e o critério de “pronto” de cada uma."},
+  {id:"T02",topic:"Desperdícios",text:"Conseguimos identificar onde tempo, capacidade ou recursos são desperdiçados na operação.",
+   hint:"Ex.: vocês sabem onde há espera, retrabalho, interrupções ou tarefas que não agregam valor.",
+   action:"Durante uma semana, registre esperas, retrabalhos e interrupções em um quadro simples e some as ocorrências."},
+  {id:"T03",topic:"Alocação",text:"Distribuímos e ajustamos recursos e atividades considerando prioridades, capacidade e gargalos.",
+   hint:"Ex.: quando a demanda muda, pessoas e tarefas são redistribuídas com base na capacidade real.",
+   action:"Compare a demanda da semana com a capacidade real da equipe e redistribua tarefas a partir do gargalo."},
+  {id:"T04",topic:"Ganhos reais",text:"Acompanhamos se as iniciativas de melhoria produzem ganhos reais de produtividade, sem sacrificar a qualidade.",
+   hint:"Ex.: depois de uma mudança, vocês medem se a entrega aumentou sem piorar a qualidade.",
+   action:"Na próxima melhoria, registre um indicador de produtividade e um de qualidade antes e depois da mudança."}
+ ]}
+];
+const questionMap=Object.fromEntries(pillars.flatMap(p=>p.questions.map(q=>[q.id,q])));
+const allIds=pillars.flatMap(p=>p.questions.map(q=>q.id));
+const actions={
+ processes:{
+  action:"Mapear um processo crítico, identificar responsáveis e registrar os principais retrabalhos.",
+  plan:[
+   ["Dia 1","Escolha um processo crítico","Selecione a rotina que mais impacta qualidade, custo, prazo ou clientes."],
+   ["Dias 2–3","Enxergue o fluxo real","Desenhe as etapas, os responsáveis, as filas e os retrabalhos que de fato acontecem."],
+   ["Dias 4–7","Teste uma melhoria","Elimine ou padronize uma etapa problemática e registre o efeito observado."]
+  ],
+  detail:"Comece com um processo, não com a operação inteira. Uma melhoria pequena e mensurável é melhor que um grande redesenho que nunca sai do papel."
+ },
+ indicators:{
+  action:"Escolher até três indicadores essenciais e definir fórmula, fonte, responsável e frequência de análise.",
+  plan:[
+   ["Dia 1","Defina decisões críticas","Liste as três decisões que hoje são tomadas com pouca visibilidade."],
+   ["Dias 2–3","Escolha as medidas","Para cada decisão, defina um indicador, sua fórmula, fonte e responsável."],
+   ["Dias 4–7","Crie a rotina","Faça uma primeira leitura dos números, registre um desvio e atribua uma ação."]
+  ],
+  detail:"Evite painéis cheios de números que ninguém usa. O melhor indicador é aquele que ajuda a decidir e agir."
+ },
+ productivity:{
+  action:"Identificar um gargalo principal e acompanhar por duas semanas um indicador de resultado associado a ele.",
+  plan:[
+   ["Dia 1","Escolha uma entrega-chave","Defina o que precisa sair mais rápido, com menos esforço ou mais qualidade."],
+   ["Dias 2–3","Localize o gargalo","Observe espera, retrabalho, excesso de tarefas e uso de capacidade no fluxo."],
+   ["Dias 4–7","Inicie um experimento","Faça um ajuste limitado e acompanhe um indicador por pelo menos duas semanas."]
+  ],
+  detail:"Não confunda atividade com produtividade. Investigue o resultado entregue em relação aos recursos utilizados, preservando a qualidade."
+ }
+};
+/* Perguntas de qualificação (perfil do cliente ideal). Os códigos são lidos pelo painel do avaliador. */
+const QUAL={
+ sector:{question:"Setor da organização",options:[["industria","Indústria"],["servicos","Serviços"],["comercio","Comércio e varejo"],["saude","Saúde"],["logistica","Logística e transporte"],["tecnologia","Tecnologia"],["construcao","Construção"],["educacao","Educação"],["publico","Setor público"],["agro","Agronegócio"],["outro","Outro"]]},
+ team_size:{question:"Quantas pessoas fazem parte da operação que você vai avaliar?",options:[["1_5","1 a 5"],["6_20","6 a 20"],["21_50","21 a 50"],["51_200","51 a 200"],["200_plus","Mais de 200"]]},
+ decision_role:{question:"Qual é o seu papel nas decisões de melhoria da operação?",options:[["decide","Decido e aprovo investimentos","Dono(a), sócio(a) ou diretor(a)"],["area","Decido na minha área","Investimentos dependem de aprovação"],["influence","Influencio, mas não decido"],["other","Outro"]]},
+ moment:{question:"Qual frase descreve melhor o seu momento?",options:[["understand","Quero apenas entender onde estou"],["self","Quero melhorar e pretendo conduzir sozinho(a)"],["consider","Quero melhorar e considero ter apoio especializado"],["now","Preciso melhorar logo e busco apoio agora"]]},
+ responsibility:{question:"Na sua visão, quem precisa liderar as mudanças para a operação melhorar?",options:[["me","Eu, junto com a minha equipe"],["team","Principalmente a equipe, que precisa mudar a forma de trabalhar"],["external","Alguém de fora, que resolva por nós"],["unsure","Ainda não sei"]]},
+ measure:{question:"Você estaria disposto(a) a acompanhar, toda semana, 2 ou 3 indicadores da sua operação?",options:[["already","Sim, já faço isso"],["start","Sim, quero começar"],["maybe","Talvez, se for simples"],["no","Não vejo necessidade agora"]]},
+ weekly_time:{question:"Quanto tempo por semana você consegue dedicar a melhorias nos próximos 90 dias?",options:[["lt1","Menos de 1 hora"],["1_2","1 a 2 horas"],["3_4","3 a 4 horas"],["gt4","Mais de 4 horas"]]}
+};
+const QUAL_KEYS=["sector","team_size","decision_role","moment","responsibility","measure","weekly_time"];
+const CONTEXT_KEYS=["decision_role","moment","responsibility","measure","weekly_time"];
+const SHARE_CHANNELS=["whatsapp","email","copy"];
+const steps=["Início","Perfil","Processos","Indicadores","Produtividade","Contexto","Resultado"];
+
+function freshState(){
+ return {step:0,lastStep:0,
+  participant:{name:"",email:"",role:"",organization:"",area:""},
+  qual:Object.fromEntries(QUAL_KEYS.map(k=>[k,""])),
+  responses:{},open_answers:{A01:"",A02:"",A03:""},
+  sharing_consent:false,consent_at:null,shared_via:[],finishedAt:null,assessmentId:null,
+  submission:{status:"",hash:"",at:null}};
+}
+let state=freshState();
+let toastTimer=null;
+const app=document.getElementById("app");
+
+/* ---------- utilidades ---------- */
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(p){return Math.round(p);}
+function r2(n){return Math.round(n*100)/100;}
+function clip(s,n){s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s;}
+function firstName(s){return String(s||"").trim().split(/\s+/)[0]||"";}
+function initials(s){return String(s||"").trim().split(/\s+/).filter(w=>/^[\p{L}]/u.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"•";}
+function level(p){const i=LEVEL_CUTS.findIndex(c=>p<c-1e-9);return LEVELS[i===-1?3:i];}
+function optLabel(key,code){const o=QUAL[key].options.find(x=>x[0]===code);return o?o[1]:"";}
+function waNumber(){return String(CONFIG.whatsapp||"").replace(/\D/g,"");}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||"").trim());}
+function validUrl(v){v=String(v||"").trim();return /^https:\/\/[^\s"'<>]+$/i.test(v)?v:"";}
+/* Endpoint do envio automático: https, ou um servidor local de teste. */
+function endpointUrl(){const v=String(CONFIG.envio&&CONFIG.envio.endpointUrl||"").trim();if(/…|\.\.\./.test(v))return "";/* ignora a URL de exemplo do guia */return validUrl(v)||(/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/[^\s"'<>]*$/i.test(v)?v:"");}
+function sheetEnabled(){return !!endpointUrl();}
+function hashStr(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}
+function toB64(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(b=>{bin+=String.fromCharCode(b);});return btoa(bin);}
+function answered(s=state){return allIds.filter(id=>Number.isInteger(s.responses[id])).length;}
+function firstIncompleteStep(s){for(let i=0;i<pillars.length;i++){if(pillars[i].questions.some(q=>!Number.isInteger(s.responses[q.id])))return i+2;}return 6;}
+function reduceMotion(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+
+/* ---------- armazenamento local (apenas neste navegador) ---------- */
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function clearSaved(){try{localStorage.removeItem(STORE_KEY);}catch(e){}}
+function restore(){
+ let raw=null;
+ try{raw=localStorage.getItem(STORE_KEY);}catch(e){return;}
+ if(!raw)return;
+ let s;try{s=JSON.parse(raw);}catch(e){return;}
+ if(!s||typeof s!=="object")return;
+ const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";
+ const base=freshState();
+ for(const k of Object.keys(base.participant))base.participant[k]=str(s.participant&&s.participant[k],160);
+ for(const k of QUAL_KEYS){const v=str(s.qual&&s.qual[k],40);if(QUAL[k].options.some(o=>o[0]===v))base.qual[k]=v;}
+ for(const id of allIds){const v=s.responses&&s.responses[id];if(Number.isInteger(v)&&v>=0&&v<=4)base.responses[id]=v;}
+ for(const k of ["A01","A02","A03"])base.open_answers[k]=str(s.open_answers&&s.open_answers[k],1500);
+ base.sharing_consent=s.sharing_consent===true;
+ base.consent_at=base.sharing_consent?(str(s.consent_at,40)||null):null;
+ if(s.submission&&typeof s.submission==="object"){
+  const st=str(s.submission.status,20);
+  base.submission={status:["sent","sent_unconfirmed","error"].includes(st)?st:"",hash:str(s.submission.hash,20),at:str(s.submission.at,40)||null};
+ }
+ base.shared_via=Array.isArray(s.shared_via)?s.shared_via.filter(v=>SHARE_CHANNELS.includes(v)):[];
+ base.finishedAt=str(s.finishedAt,40)||null;
+ base.assessmentId=str(s.assessmentId,80)||null;
+ let last=Number.isInteger(s.step)&&s.step>0?s.step:(Number.isInteger(s.lastStep)?s.lastStep:0);
+ last=Math.max(0,Math.min(6,last));
+ const fi=firstIncompleteStep(base);
+ if(fi<6)last=Math.min(last,fi);
+ if(last===6&&!base.finishedAt)last=5;
+ base.lastStep=last;base.step=0;
+ state=base;
+}
+
+/* ---------- cálculo ---------- */
+function calc(){
+ const scores={};
+ let total=0;
+ pillars.forEach(p=>{
+  const raw=p.questions.reduce((sum,q)=>sum+state.responses[q.id],0);
+  total+=raw;
+  const percent=raw/16*100;
+  scores[p.key]={raw,percent,level:level(percent).num};
+ });
+ const pct=total/48*100;
+ scores.overall={raw:total,percent:pct,level:level(pct).num};
+ const min=Math.min(...pillars.map(p=>scores[p.key].percent));
+ return {scores,priority:pillars.filter(p=>scores[p.key].percent===min),overall:level(pct)};
+}
+function itemList(){
+ let order=0;
+ return pillars.flatMap(p=>p.questions.map(q=>({...q,pillar:p,score:state.responses[q.id],order:order++})));
+}
+function weakestItems(priority){
+ const prio=priority.map(p=>p.key);
+ const all=itemList();
+ const byWeak=(a,b)=>a.score-b.score||(prio.includes(b.pillar.key)-prio.includes(a.pillar.key))||a.order-b.order;
+ const low=all.filter(x=>x.score<=2).sort(byWeak).slice(0,3);
+ return low.length?{items:low,refine:false}:{items:all.sort(byWeak).slice(0,2),refine:true};
+}
+function strongestItems(){
+ return itemList().filter(x=>x.score>=3).sort((a,b)=>b.score-a.score||a.order-b.order).slice(0,3);
+}
+function nextLevelText(pct,lv){
+ if(lv.num===4)return "Você está no nível mais alto desta escala. O desafio agora é sustentar as boas práticas e levá-las a outras áreas.";
+ const target=Math.round(LEVEL_CUTS[lv.num-1]);
+ const diff=Math.max(1,target-fmt(pct));
+ return `Faltam ${diff} ${diff===1?"ponto":"pontos"} para o nível ${LEVELS[lv.num].name} (a partir de ${target}).`;
+}
+
+/* ---------- componentes ---------- */
+function brand(){return `<a href="#" class="brand" data-action="home" aria-label="Pulso, voltar ao início"><span class="brand-mark">${ico("pulse",24)}</span><span class="brand-copy"><strong>PULSO</strong><small>Excelência operacional</small></span></a>`;}
+function sidebar(){
+ const stage=(state.step<2?0:state.step<5?state.step-1:state.step===5?4:5);
+ const names=["Seu ponto de partida","Processos","Indicadores","Produtividade","Seu contexto","Seu mapa"];
+ const by=CONFIG.mentor.name.trim()?`<p class="side-by">Criado por <b>${safe(CONFIG.mentor.name.trim())}</b></p>`:"";
+ return `<aside class="sidebar">${brand()}<div class="sidebar-rule"></div>
+  <div class="side-eyebrow">DIAGNÓSTICO / 01</div>
+  <div class="side-title">A excelência começa com clareza.</div>
+  <p class="side-intro">Três pilares. Doze perguntas. Um ponto de partida para melhorar sua operação.</p>${by}
+  <div class="side-steps">${names.map((n,i)=>`<div class="side-step ${stage===i?"active":""} ${stage>i?"complete":""}"><span class="num">${stage>i?ico("check",14):String(i+1).padStart(2,"0")}</span><span>${n}</span></div>`).join("")}</div>
+  <div class="sidebar-bottom"><div class="side-quote">“O que não é observado dificilmente pode ser melhorado.”<span>Clareza antes da ação</span></div><p class="side-privacy">Diagnóstico indicativo. Nada é enviado sem uma ação sua.</p></div></aside>`;
+}
+function topbar(){
+ const stepText=state.step===0?"COMECE AQUI":state.step===6?"SEU RESULTADO":`ETAPA ${String(state.step).padStart(2,"0")} / 05`;
+ return `<div class="topbar"><div class="topbar-left">Diagnóstico de maturidade</div><div class="topbar-right"><span>${stepText}</span><span class="pill">${ico("lock",12)} &nbsp;Local e privado</span></div></div>`;
+}
+function footer(){return `<footer class="footer"><span>© PULSO · Ferramenta experimental de autodiagnóstico</span><span>Resultados indicativos, não equivalem a auditoria ou certificação.</span></footer>`;}
+function resumeBanner(){
+ if(state.lastStep<=0)return "";
+ const done=state.lastStep===6;
+ return `<div class="resume-banner" role="region" aria-label="Diagnóstico salvo"><span>${done?"<b>Você já concluiu um diagnóstico</b> neste navegador.":`<b>Você tem um diagnóstico em andamento</b> · ${answered()} de 12 respostas.`}</span><button class="btn-link" data-action="fresh">${done?"Fazer um novo":"Começar do zero"}</button></div>`;
+}
+function intro(){
+ const resuming=state.lastStep>0;
+ const startText=!resuming?"Começar meu diagnóstico":state.lastStep===6?"Ver meu resultado":"Continuar de onde parei";
+ return `<section class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">Um novo olhar para sua operação</div>
+   <h1>Você sabe onde sua operação <span class="hl">pode evoluir?</span></h1>
+   <p class="lead">Descubra o nível de maturidade dos seus <b>processos, indicadores e produtividade</b> — e identifique o primeiro passo para transformar esforço em resultados.</p>
+   <div class="kicker-row"><div class="kicker">${ico("clock",16)} 5–8 minutos</div><div class="kicker">${ico("chart",16)} 12 perguntas</div><div class="kicker">${ico("lock",16)} Sem cadastro obrigatório</div></div>
+   ${resumeBanner()}
+   <button class="btn btn-primary" data-action="start">${startText} ${ico("arrow",20)}</button>
+   <div class="hero-meta">${ico("check")} Resultado na hora <span>•</span> Plano de ação de 7 dias <span>•</span> Microações por item</div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Ilustração de um painel de diagnóstico com pontuações de processos, indicadores e produtividade">
+   <div class="art-top"><span><span class="art-dot"></span> PAINEL OPERACIONAL</span><span>VISÃO 360°</span></div>
+   <div class="art-center">
+    <div class="art-center-head"><span>ÍNDICE DE MATURIDADE</span><span>${ico("spark",19)}</span></div>
+    <div class="art-big">72<span>/100</span></div>
+    <div class="art-bars">
+     <div class="art-barrow"><span>Processos</span><div class="art-track"><div class="art-fill" style="width:63%;background:#4b9c92"></div></div><b>63%</b></div>
+     <div class="art-barrow"><span>Indicadores</span><div class="art-track"><div class="art-fill" style="width:77%;background:#e7ad74"></div></div><b>77%</b></div>
+     <div class="art-barrow"><span>Produtividade</span><div class="art-track"><div class="art-fill" style="width:76%;background:#8396da"></div></div><b>76%</b></div>
+    </div>
+   </div>
+   <div class="art-stamp">✦ CLAREZA PARA AGIR</div>
+  </div>
+ </section>
+ <div class="trust-line"><span class="trust-icon">${ico("shield",21)}</span><span><b>Seus dados ficam sob seu controle.</b> O diagnóstico funciona neste navegador, que guarda seu progresso. Nada é enviado sem uma ação sua. As notas da ilustração são exemplos fictícios.</span></div>`;
+}
+function pageHead(kicker,title,description,step=state.step){
+ return `<div class="page-head"><div class="eyebrow">${kicker}</div><h2>${title}</h2><p class="lead">${description}</p></div>
+ ${step<6?`<div class="steps-progress" role="progressbar" aria-valuenow="${Math.round((step/5)*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso nas etapas"><span style="width:${Math.round((step/5)*100)}%"></span></div>`:""}`;
+}
+function backButton(){return `<button class="btn btn-ghost" data-action="back">${ico("back",17)} Voltar</button>`;}
+function stepActions(right,back=true){return `<div class="actions">${back?backButton():"<span></span>"}<div class="actions-right">${right}</div></div>`;}
+function choiceGroup(key){
+ const d=QUAL[key];
+ return `<fieldset class="qgroup"><legend>${d.question}</legend><div class="chips">${d.options.map(([code,label,sub])=>`<label class="chip"><input type="radio" name="q_${key}" value="${code}" data-choice="${key}" ${state.qual[key]===code?"checked":""}><span>${label}${sub?`<small>${sub}</small>`:""}</span></label>`).join("")}</div></fieldset>`;
+}
+function textField(key,label,placeholder,wide){
+ return `<div class="field ${wide?"wide":""}"><label for="${key}">${label}</label><input class="text-input" id="${key}" name="${key}" type="${key==="email"?"email":"text"}" value="${safe(state.participant[key])}" maxlength="160" autocomplete="${key==="name"?"name":key==="email"?"email":key==="organization"?"organization":"off"}" placeholder="${safe(placeholder)}" data-profile="${key}"></div>`;
+}
+function profile(){
+ return `${pageHead("Antes de começar","Vamos dar contexto ao seu diagnóstico.","Tudo aqui é opcional. Você pode fazer o diagnóstico sem se identificar; preencher ajuda a personalizar o resultado e uma eventual análise posterior.")}
+ <div class="stack">
+  <div class="card">
+   <h3 class="card-title">Sobre você</h3><p class="card-sub">Usamos seu nome apenas para personalizar o resultado.</p>
+   <div class="field-grid">
+    ${textField("name","Nome","Ex.: Ana Martins")}
+    ${textField("role","Cargo ou função","Ex.: Gerente de operações")}
+    ${textField("organization","Organização","Ex.: Minha empresa")}
+    ${textField("email","E-mail","exemplo@empresa.com")}
+   </div>
+  </div>
+  <div class="card">
+   <h3 class="card-title">Sobre a operação que você vai avaliar</h3><p class="card-sub">Ajuda a comparar seu resultado com operações parecidas.</p>
+   <div class="field-grid" style="margin-bottom:24px">
+    ${textField("area","Área avaliada","Ex.: atendimento, fábrica, comercial")}
+    <div class="field"><label for="sector">Setor da organização</label><select class="text-input" id="sector" data-qual="sector"><option value="">Selecione</option>${QUAL.sector.options.map(([c,l])=>`<option value="${c}" ${state.qual.sector===c?"selected":""}>${l}</option>`).join("")}</select></div>
+   </div>
+   ${choiceGroup("team_size")}
+  </div>
+ </div>
+ <div class="section-notice">${ico("lock",18)}<div><b>Privacidade em primeiro lugar.</b> Nada é enviado para servidores. Suas respostas ficam guardadas apenas neste navegador, para você não perder o progresso, e você pode apagá-las a qualquer momento em “Refazer diagnóstico”.</div></div>
+ ${stepActions(`<button class="btn btn-primary" data-action="next">Ir para as perguntas ${ico("arrow",18)}</button>`)}`;
+}
+function questionCard(q){
+ const v=state.responses[q.id];
+ return `<div class="question ${Number.isInteger(v)?"done":""}" data-qcard="${q.id}">
+  <div class="question-top"><span class="question-id">${q.id}</span><span class="question-topic">${q.topic}</span></div>
+  <h3 id="qt-${q.id}">${q.text}</h3>
+  <p class="q-hint" id="qh-${q.id}">${q.hint}</p>
+  <div class="scale" role="radiogroup" aria-labelledby="qt-${q.id}" aria-describedby="qh-${q.id}">
+  ${labels.map((lab,n)=>`<label class="scale-option"><input type="radio" name="${q.id}" value="${n}" data-question="${q.id}" ${v===n?"checked":""} aria-label="${n} — ${lab}: ${definitions[n]}"><span class="scale-label">${n}<small>${lab}</small></span></label>`).join("")}
+  </div>
+ </div>`;
+}
+function questionsView(index){
+ const p=pillars[index];
+ const total=p.questions.filter(q=>Number.isInteger(state.responses[q.id])).length;
+ const nextText=index===2?"Continuar para o contexto":"Próximo pilar";
+ return `${pageHead(`Pilar ${String(index+1).padStart(2,"0")} de 03`,p.name,p.intro)}
+  <div class="question-toolbar"><div class="inline-progress">${ico(p.icon,17)} &nbsp; Responda pela <b>prática real</b>, não pelo planejado.</div><div class="count-bubble" id="q-count">${total} de 4 respondidas</div></div>
+  ${index===0?`<div class="scale-guide">${labels.map((l,i)=>`<span><b>${i}</b> ${l} — ${definitions[i]}</span>`).join("")}</div>`:""}
+  <div class="questions">${p.questions.map(questionCard).join("")}</div>
+  ${stepActions(`<button class="btn btn-primary" id="question-next" data-action="next" ${total<4?"disabled":""}>${nextText} ${ico("arrow",17)}</button>`)}`;
+}
+function reflection(){
+ const defs=[
+ ["A01","O que está travando sua operação?","Qual é o principal problema que limita o desempenho hoje?","Ex.: retrabalho recorrente no atendimento"],
+ ["A02","Qual melhoria faria mais diferença?","Se pudesse melhorar apenas uma coisa nos próximos 90 dias, o que escolheria?","Ex.: reduzir atrasos na entrega"],
+ ["A03","Como você saberá que deu certo?","Qual resultado concreto mostraria que a transformação está funcionando?","Ex.: diminuir o tempo de resposta ao cliente"]
+ ];
+ return `${pageHead("Última etapa","Conecte os números à sua realidade.","Cinco respostas rápidas e três perguntas abertas, todas opcionais. Elas não alteram sua pontuação, mas tornam o seu plano — e uma eventual conversa de devolutiva — muito mais úteis.")}
+ <div class="note-card">${ico("spark",22)}<div><strong>O melhor diagnóstico não termina em uma nota.</strong><p>Ele ajuda você a escolher qual mudança merece atenção primeiro — e a saber se está pronto para liderá-la.</p></div></div>
+ <div class="stack">
+  <div class="card"><h3 class="card-title">Seu momento</h3><p class="card-sub">Escolha a opção mais próxima da sua realidade. Não existe resposta certa.</p>
+   ${CONTEXT_KEYS.map(choiceGroup).join("")}
+  </div>
+  <div class="card reflection-grid"><div><h3 class="card-title">Em suas palavras</h3><p class="card-sub" style="margin:0">Evite incluir dados confidenciais, números financeiros sigilosos ou nomes de colaboradores.</p></div>${defs.map(([id,label,desc,placeholder])=>`<div class="field"><label for="${id}">${label}</label><small>${desc}</small><textarea class="text-input" id="${id}" data-open="${id}" maxlength="1500" placeholder="${safe(placeholder)}">${safe(state.open_answers[id])}</textarea></div>`).join("")}</div>
+  ${sheetEnabled()?`<div class="card consent-card"><h3 class="card-title">Quer receber uma análise do seu resultado?</h3>
+   <label class="check-row"><input type="checkbox" id="consent" ${state.sharing_consent?"checked":""}> <span><b>${safe(consentText())}</b> (opcional)</span></label>
+   <p class="consent-details">${consentDetails()}</p></div>`:""}
+ </div>
+ ${stepActions(`<button class="btn btn-ghost" data-action="skip">Pular</button><button class="btn btn-accent" data-action="next">Ver meu diagnóstico ${ico("arrow",19)}</button>`)}`;
+}
+function responsible(){return CONFIG.mentor.name.trim()||"o responsável por este diagnóstico";}
+function consentText(){return `Autorizo o envio das minhas respostas e dos dados que informei para ${responsible()}, para receber uma análise do resultado e um possível contato sobre ela.`;}
+function consentDetails(){
+ const mail=validEmail(CONFIG.email)?CONFIG.email.trim():"";
+ const priv=validUrl(CONFIG.envio&&CONFIG.envio.privacyUrl);
+ return `<b>O que é enviado:</b> suas respostas, o resultado e os dados de identificação que você preencheu. <b>Para quê:</b> analisar o diagnóstico e conversar com você sobre ele. <b>Onde fica:</b> em uma planilha privada de ${safe(responsible())}, no Google. Os dados são usados apenas para essa finalidade, e você pode pedir a exclusão a qualquer momento${mail?` pelo e-mail <a href="mailto:${safe(mail)}">${safe(mail)}</a>`:" respondendo ao contato recebido"}.${priv?` <a href="${safe(priv)}" target="_blank" rel="noopener noreferrer">Leia o aviso de privacidade</a>.`:""} Sem a autorização, nada é enviado.`;
+}
+function sendBoxInner(){
+ const who=safe(responsible()),s=state.submission.status;
+ if(!state.sharing_consent){
+  return `<span class="send-icon">${ico("lock",19)}</span><div><b>Suas respostas ainda não foram enviadas.</b><p>${safe(consentText())}</p><p class="consent-details">${consentDetails()}</p><button class="btn btn-primary" data-action="send-now">${ico("check",18)} Autorizar e enviar minhas respostas</button></div>`;
+ }
+ if(s==="sending")return `<span class="send-icon">${ico("refresh",19)}</span><div><b>Enviando suas respostas…</b><p>Isso leva poucos segundos.</p></div>`;
+ if(s==="sent")return `<span class="send-icon ok">${ico("check",19)}</span><div><b>Suas respostas foram enviadas para ${who}.</b><p>Elas serão analisadas com cuidado. Para adiantar a conversa, use também os botões abaixo.</p></div>`;
+ if(s==="sent_unconfirmed")return `<span class="send-icon ok">${ico("check",19)}</span><div><b>Suas respostas foram enviadas para ${who}.</b><p>Não foi possível confirmar o recebimento por aqui. Se quiser garantir, envie também pelo WhatsApp ou e-mail abaixo.</p></div>`;
+ if(s==="error")return `<span class="send-icon warn">${ico("info",19)}</span><div><b>Não foi possível enviar agora.</b><p>Verifique sua conexão e tente de novo, ou envie pelo WhatsApp ou e-mail abaixo.</p><button class="btn btn-primary" data-action="send-now">${ico("refresh",18)} Tentar de novo</button></div>`;
+ return `<span class="send-icon">${ico("refresh",19)}</span><div><b>Preparando o envio…</b></div>`;
+}
+function prioritizedQuestion(p){
+ return p.questions.slice().sort((a,b)=>state.responses[a.id]-state.responses[b.id])[0];
+}
+function itemRow(it,withAction){
+ return `<li class="item-row"><div class="item-head"><span class="question-id">${it.id}</span><span class="item-pillar">${it.pillar.name} · ${it.topic}</span><span class="item-score s${it.score}">${it.score} · ${labels[it.score]}</span></div><p class="item-text">${it.text}</p>${withAction?`<p class="item-action">${ico("bolt",15)}<span><b>Microação:</b> ${it.action}</span></p>`:""}</li>`;
+}
+function mentorCard(){
+ const m=CONFIG.mentor,name=String(m.name||"").trim();
+ if(!name)return "";
+ const photoUrl=validUrl(m.photo);
+ const photo=photoUrl?`<img src="${safe(photoUrl)}" alt="" class="mentor-photo">`:`<span class="mentor-photo" aria-hidden="true">${safe(initials(name))}</span>`;
+ return `<div class="mentor-card">${photo}<div><strong>${safe(name)}</strong>${String(m.headline||"").trim()?`<small>${safe(m.headline.trim())}</small>`:""}</div></div>`;
+}
+function contactParts(){
+ const parts=[];
+ if(CONFIG.mentor.name.trim())parts.push(CONFIG.mentor.name.trim());
+ if(validEmail(CONFIG.email))parts.push(CONFIG.email.trim());
+ if(waNumber())parts.push("WhatsApp +"+waNumber());
+ if(validUrl(CONFIG.schedulingUrl))parts.push(validUrl(CONFIG.schedulingUrl));
+ return parts;
+}
+function ctaSection(){
+ const c=CONFIG.cta,sched=validUrl(CONFIG.schedulingUrl),wa=waNumber();
+ return `<section class="cta-box no-print" aria-labelledby="cta-title"><div class="cta-grid"><div>
+   <span class="cta-eyebrow">${safe(c.eyebrow)}</span><h3 id="cta-title">${safe(c.title)}</h3><p>${safe(c.text)}</p>${mentorCard()}</div>
+   <div class="cta-actions">
+    ${sched?`<a class="btn btn-accent" href="${safe(sched)}" target="_blank" rel="noopener noreferrer">${ico("calendar",18)} ${safe(c.scheduleLabel)}</a>`:""}
+    <button class="btn ${sched?"btn-ghost-dark":"btn-accent"}" data-action="share-whatsapp">${ico("chat",18)} ${wa?"Enviar meu resultado pelo WhatsApp":"Compartilhar pelo WhatsApp"}</button>
+    <button class="btn btn-ghost-dark" data-action="share-email">${ico("mail",18)} Enviar por e-mail</button>
+    <button class="btn btn-ghost-dark" data-action="share-copy">${ico("copy",18)} Copiar resumo</button>
+    <p class="cta-note">A mensagem abre no seu WhatsApp ou e-mail para você revisar antes de enviar. Ela leva o resumo e um código com as suas respostas, para a análise.</p>
+   </div></div></section>`;
+}
+function results(){
+ const {scores,priority,overall}=calc();
+ const proc=level(scores.processes.percent);
+ const uname=firstName(state.participant.name);
+ const primary=priority[0];
+ const recommendation=priority.map(p=>actions[p.key].action).join(" / ");
+ const plan=actions[primary.key].plan;
+ const weak=weakestItems(priority);
+ const strong=strongestItems();
+ const oa=state.open_answers;
+ const echoes=[["A01","O que trava hoje"],["A02","Sua meta para 90 dias"],["A03","Como saberá que deu certo"]].filter(([k])=>oa[k].trim());
+ const prioNames=priority.map(p=>p.name).join(" e ");
+ const contact=contactParts();
+ return `
+ <div class="result-header">
+  <div class="result-eyebrow">✦ Seu mapa de maturidade está pronto</div>
+  <div class="result-layout"><div>
+   <h2>${uname?`${safe(uname)}, `:""}agora você tem um ponto de partida.</h2>
+   <p>Suas respostas indicam o nível <b>${overall.name}</b> de maturidade operacional. ${overall.desc} O próximo passo não é mudar tudo: é escolher uma melhoria concreta e acompanhá-la.</p>
+   <span class="level-tag">Nível geral ${overall.num} de 4 · ${overall.name}</span>
+   <p class="gap-line">${nextLevelText(scores.overall.percent,overall)}</p>
+  </div><div class="donut" style="--value:${fmt(scores.overall.percent)}" role="img" aria-label="Pontuação geral: ${fmt(scores.overall.percent)} de 100"><div class="donut-center"><strong>${fmt(scores.overall.percent)}</strong><small>de 100 pontos</small></div></div></div>
+ </div>
+ <div class="results-grid">${pillars.map(p=>{
+  const s=scores[p.key],lev=level(s.percent);
+  return `<article class="pillar-result"><span class="icon-box">${ico(p.icon,22)}</span><h3>${p.name}</h3>
+  <div class="metric">${fmt(s.percent)}<span>%</span></div><div class="meter" role="img" aria-label="${p.name}: ${fmt(s.percent)} por cento"><div class="meter-fill" style="width:${s.percent}%"></div></div>
+  <div class="pillar-meta">Nível ${lev.num} · ${lev.name}</div></article>`;
+ }).join("")}</div>
+ <div class="result-detail">
+  <section class="info-panel soft"><span class="label-mini">Foco especial · Processos</span><h3>Maturidade em processos: ${proc.name}</h3><p>Seu resultado específico em processos é de <b>${fmt(scores.processes.percent)}%</b> (${scores.processes.raw} de 16 pontos). ${proc.desc}</p><div class="callout">O que observar: ${safe(prioritizedQuestion(pillars[0]).text)}</div></section>
+  <section class="info-panel"><span class="label-mini">Onde investigar primeiro</span><h3>${priority.length>1?"Prioridades empatadas":"Sua prioridade sugerida"}</h3><div class="priority-list">${priority.map(p=>`<span class="priority-pill">${p.name} · ${fmt(scores[p.key].percent)}%</span>`).join("")}</div><p>${priority.length>1?"Esses pilares tiveram a menor pontuação. Investigue ambos antes de decidir por onde começar.":"Este pilar apresentou a menor pontuação. Vale investigar seus principais gargalos antes de propor soluções."}</p><p><b>Primeira ação:</b> ${safe(recommendation)}</p></section>
+ </div>
+ ${echoes.length?`<section class="info-panel" style="margin-bottom:18px"><span class="label-mini">Em suas palavras</span><h3>O que você nos contou</h3>
+  ${echoes.map(([k,l])=>`<div class="echo-quote"><small>${l}</small><p>“${safe(clip(oa[k].trim(),280))}”</p></div>`).join("")}
+  <div class="callout">Pelas suas respostas, o caminho até essa meta provavelmente passa por <b>${prioNames}</b>. ${oa.A03.trim()?"Use o resultado que você descreveu como indicador de sucesso do plano abaixo.":"Comece pelas microações a seguir e acompanhe o efeito semana a semana."}</div>
+ </section>`:""}
+ <div class="result-detail">
+  <section class="info-panel"><span class="label-mini">${weak.refine?"Para refinar":"Onde está o maior potencial"}</span><h3>${weak.refine?"Onde ainda dá para refinar":"Comece por estes pontos"}</h3>
+   <p>${weak.refine?"Todas as práticas aparecem como consistentes. Estes são os pontos com menor nota, bons candidatos para o próximo ciclo de melhoria.":"As afirmações com as notas mais baixas, cada uma com uma microação para começar ainda esta semana."}</p>
+   <ul class="items-list">${weak.items.map(it=>itemRow(it,true)).join("")}</ul>
+  </section>
+  <section class="info-panel soft"><span class="label-mini">Pontos fortes</span><h3>${strong.length?"O que já funciona":"Seus pontos fortes virão"}</h3>
+   ${strong.length?`<p>Práticas que você já realiza com consistência. Use-as como alavanca: o que funciona aqui pode ser copiado para os pontos mais fracos.</p><ul class="items-list">${strong.map(it=>itemRow(it,false)).join("")}</ul>`
+   :`<p>Ainda não apareceram práticas consolidadas (notas 3 ou 4). Isso é comum em operações que estão começando a se estruturar — e é justamente onde pequenas mudanças geram os ganhos mais visíveis.</p><div class="callout">Sua primeira prática consolidada pode nascer do plano de 7 dias abaixo.</div>`}
+  </section>
+ </div>
+ <section class="action-plan"><span class="label-mini">Primeira vitória · Plano sugerido de 7 dias</span><h3>Menos diagnóstico parado. Mais ação.</h3><p class="fineprint">${safe(actions[primary.key].detail)} ${priority.length>1?"Este plano usa o primeiro pilar empatado como exemplo; os demais seguem com a mesma prioridade.":""}</p>
+ <div class="plan-grid">${plan.map(item=>`<div class="plan-item"><span>${safe(item[0])}</span><h4>${safe(item[1])}</h4><p>${safe(item[2])}</p></div>`).join("")}</div></section>
+ ${sheetEnabled()?`<section class="send-box no-print" id="send-box" aria-live="polite">${sendBoxInner()}</section>`:""}
+ ${ctaSection()}
+ ${contact.length?`<p class="print-only fineprint">Conversa de devolutiva: ${safe(contact.join(" · "))}</p>`:""}
+ <section class="export-box no-print">
+ <span class="label-mini">Leve esse mapa com você</span><h3>Seu diagnóstico. Seus dados. Sua decisão.</h3>
+ <p>Baixe o arquivo JSON com todas as respostas, notas, níveis, prioridades e o contexto que você informou, ou salve um PDF do relatório. Nenhum envio acontece automaticamente.</p>
+ ${sheetEnabled()?"":`<label class="check-row"><input type="checkbox" id="sharing" ${state.sharing_consent?"checked":""}> <span>Tenho intenção de compartilhar voluntariamente este diagnóstico para receber uma avaliação posterior. <b>Opcional:</b> marcar isto apenas registra minha intenção no arquivo; não transmite dados nem substitui um acordo de privacidade.</span></label>`}
+ <div class="export-actions"><button class="btn btn-primary" data-action="export">${ico("download",19)} Salvar meu diagnóstico em JSON</button><button class="btn btn-ghost" data-action="print">${ico("print",18)} Imprimir relatório / salvar PDF</button></div>
+ </section>
+ <div class="actions no-print">${backButton()}<div class="actions-right"><button class="btn btn-ghost" data-action="restart">${ico("refresh",18)} Refazer diagnóstico</button></div></div>
+ <div class="section-notice no-print">${ico("info",18)}<div><b>Importante:</b> este é um autodiagnóstico indicativo, baseado na sua percepção, não uma auditoria ou certificação. As faixas de maturidade ainda estão sendo validadas com líderes reais. Suas respostas ficam guardadas neste navegador até você usar “Refazer diagnóstico”.</div></div>
+ `;
+}
+function layout(){
+ const s=state.step;
+ return `<div class="layout">${sidebar()}<main class="main"><div class="shell">${topbar()}${s===0?intro():s===1?profile():s>=2&&s<=4?questionsView(s-2):s===5?reflection():results()}${footer()}</div></main></div>`;
+}
+function render(scroll=true){
+ if(state.step>0)state.lastStep=state.step;
+ app.innerHTML=layout();
+ if(scroll)window.scrollTo({top:0,behavior:"instant"});
+ document.title=state.step===6?"Seu resultado | PULSO — Excelência Operacional":"PULSO | Diagnóstico de Excelência Operacional";
+ save();
+ if(state.step===6)maybeAutoSubmit();
+}
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.classList.add("visible");clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("visible"),3800);
+}
+
+/* ---------- navegação ---------- */
+function validateProfile(){
+ const em=state.participant.email.trim();
+ if(em&&!validEmail(em)){toast("Revise o e-mail informado ou deixe esse campo vazio.");document.getElementById("email")?.focus();return false;}
+ return true;
+}
+function next(){
+ if(state.step===1&&!validateProfile())return;
+ if(state.step>=2&&state.step<=4){
+  const pending=pillars[state.step-2].questions.filter(q=>!Number.isInteger(state.responses[q.id]));
+  if(pending.length){toast(`Responda às ${pending.length} afirmações pendentes para continuar.`);return;}
+ }
+ if(state.step===5){
+  if(answered()!==12){toast("É preciso responder às 12 afirmações.");state.step=firstIncompleteStep(state);render();return;}
+  state.finishedAt=new Date().toISOString();
+  if(!state.assessmentId)state.assessmentId=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():`diag-${Date.now()}-${Math.floor(Math.random()*1000000)}`;
+ }
+ if(state.step<6){state.step++;render();}
+}
+function back(){if(state.step>0){state.step--;render();}}
+function start(){state.step=state.lastStep>0?state.lastStep:1;render();}
+function fresh(){
+ if(state.lastStep>0&&!window.confirm("Apagar as respostas salvas neste navegador e começar do zero?"))return;
+ state=freshState();clearSaved();state.step=1;render();
+}
+function restart(){
+ if(!window.confirm("Deseja começar um novo diagnóstico? As respostas atuais serão apagadas deste navegador. Exporte o JSON antes, caso queira guardá-las."))return;
+ state=freshState();clearSaved();render();
+}
+
+/* ---------- exportação e compartilhamento ---------- */
+function jsonData(){
+ const {scores,priority}=calc();
+ const scoresJSON={};
+ for(const key of [...pillars.map(p=>p.key),"overall"]){
+  scoresJSON[key]={raw:scores[key].raw,percent:r2(scores[key].percent),level:scores[key].level,level_name:LEVELS[scores[key].level-1].name};
+ }
+ const weak=weakestItems(priority),strong=strongestItems();
+ const participant=Object.fromEntries(Object.entries(state.participant).map(([k,v])=>[k,v.trim()||null]));
+ return {
+  schema_version:SCHEMA,
+  questionnaire_version:QUESTIONNAIRE_VERSION,
+  assessment_id:state.assessmentId,
+  completed_at:state.finishedAt,
+  application:"PULSO — Mini Diagnóstico de Excelência Operacional",
+  participant,
+  qualification:Object.fromEntries(QUAL_KEYS.map(k=>[k,state.qual[k]?{code:state.qual[k],label:optLabel(k,state.qual[k])}:null])),
+  qualification_questions:Object.fromEntries(QUAL_KEYS.map(k=>[k,QUAL[k].question])),
+  scale:{min:0,max:4,labels,definitions},
+  maturity_model:{version:MODEL_VERSION,basis:"Nível pela média das respostas (escala 0–4), arredondada.",cuts_percent:LEVEL_CUTS,levels:LEVELS.map(l=>({level:l.num,name:l.name}))},
+  questions:Object.fromEntries(pillars.flatMap(p=>p.questions.map(q=>[q.id,{pillar:p.key,topic:q.topic,text:q.text}]))),
+  responses:Object.fromEntries(allIds.map(id=>[id,state.responses[id]])),
+  open_answers:Object.fromEntries(Object.entries(state.open_answers).map(([k,v])=>[k,v.trim()||null])),
+  scores:scoresJSON,
+  priority_pillars:priority.map(p=>p.key),
+  recommended_action:priority.map(p=>actions[p.key].action).join(" / "),
+  improvement_items:weak.items.map(it=>({id:it.id,score:it.score,action:it.action})),
+  strengths:strong.map(it=>it.id),
+  self_assessment:true,
+  sharing_consent:state.sharing_consent,
+  consent_at:state.consent_at,
+  shared_via:state.shared_via.slice(),
+  notice:"Autodiagnóstico indicativo e não validado como auditoria ou certificação. Arquivo gerado localmente; não enviado automaticamente."
+ };
+}
+function exportJSON(){
+ if(state.step!==6||answered()!==12)return;
+ const str=JSON.stringify(jsonData(),null,2);
+ const file=new Blob([str],{type:"application/json;charset=utf-8"});
+ const url=URL.createObjectURL(file);const a=document.createElement("a");a.href=url;
+ a.download="diagnostico-excelencia-operacional-"+(state.finishedAt||new Date().toISOString()).slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ toast("Arquivo JSON gerado. Agora você pode enviá-lo quando desejar.");
+}
+/* Código compacto lido pelo painel do avaliador (base64 de um JSON resumido).
+   Nas mensagens, as respostas abertas são encurtadas para caber no link; na planilha vão completas. */
+function shareCode(maxOpen=400){
+ const c={v:SCHEMA,i:state.assessmentId,t:state.finishedAt,
+  r:allIds.map(id=>state.responses[id]).join(""),
+  p:["name","email","role","organization","area"].map(k=>clip(state.participant[k].trim(),160)),
+  q:QUAL_KEYS.map(k=>state.qual[k]||""),
+  o:["A01","A02","A03"].map(k=>clip(state.open_answers[k].trim(),maxOpen)),
+  s:state.sharing_consent?1:0};
+ return toB64(JSON.stringify(c));
+}
+/* ---------- envio automático para a planilha (somente com consentimento) ---------- */
+function submissionPayload(){
+ const {scores,priority}=calc();
+ return {
+  kind:"pulso-diagnostico",schema_version:SCHEMA,questionnaire_version:QUESTIONNAIRE_VERSION,
+  assessment_id:state.assessmentId,completed_at:state.finishedAt,
+  participant:Object.fromEntries(Object.entries(state.participant).map(([k,v])=>[k,v.trim()||null])),
+  qualification:Object.fromEntries(QUAL_KEYS.map(k=>[k,state.qual[k]||null])),
+  qualification_labels:Object.fromEntries(QUAL_KEYS.map(k=>[k,state.qual[k]?optLabel(k,state.qual[k]):null])),
+  responses:Object.fromEntries(allIds.map(id=>[id,state.responses[id]])),
+  open_answers:Object.fromEntries(Object.entries(state.open_answers).map(([k,v])=>[k,v.trim()||null])),
+  scores:Object.fromEntries([...pillars.map(p=>p.key),"overall"].map(k=>[k,{percent:r2(scores[k].percent),level:scores[k].level}])),
+  priority_pillars:priority.map(p=>p.key),
+  consent:{given:true,at:state.consent_at,text:consentText()},
+  code:`[PULSO:${shareCode(1500)}]`
+ };
+}
+function payloadHash(p){const c={...p,completed_at:null,code:null};return hashStr(JSON.stringify(c));}
+function updateSendBox(){const el=document.getElementById("send-box");if(el)el.innerHTML=sendBoxInner();}
+let sending=false;
+async function submitToSheet(force){
+ const url=endpointUrl();
+ if(!url||!state.sharing_consent||sending||state.step!==6||answered()!==12)return;
+ const payload=submissionPayload(),hash=payloadHash(payload);
+ const done=["sent","sent_unconfirmed"].includes(state.submission.status);
+ if(!force&&done&&state.submission.hash===hash)return;
+ const body=JSON.stringify(payload);
+ sending=true;state.submission={status:"sending",hash,at:null};updateSendBox();
+ let status="error";
+ try{
+  const res=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,redirect:"follow"});
+  let j=null;try{j=await res.json();}catch(e){}
+  status=res.ok&&j&&j.ok===true?"sent":"error";
+ }catch(e){
+  /* Falha de rede ou de CORS: tenta no modo sem resposta. A planilha não duplica o mesmo diagnóstico. */
+  try{await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});status="sent_unconfirmed";}
+  catch(e2){status="error";}
+ }
+ sending=false;
+ state.submission={status,hash,at:status==="error"?null:new Date().toISOString()};
+ save();updateSendBox();
+ if(status==="error")toast("Não foi possível enviar agora. Tente de novo ou use o WhatsApp.");
+}
+function maybeAutoSubmit(){if(sheetEnabled()&&state.sharing_consent)submitToSheet(false);}
+function giveConsent(on){
+ state.sharing_consent=!!on;
+ state.consent_at=on?(state.consent_at||new Date().toISOString()):null;
+ if(!on)state.submission={status:"",hash:"",at:null};
+ save();
+}
+function summaryText(channel){
+ const {scores,priority,overall}=calc();
+ const b=s=>channel==="whatsapp"?`*${s}*`:s;
+ const lines=["Olá! Fiz o Diagnóstico PULSO de Excelência Operacional e gostaria de uma conversa de devolutiva.",""];
+ lines.push(`${b("Resultado geral:")} ${fmt(scores.overall.percent)}/100 · Nível ${overall.num} de 4 (${overall.name})`);
+ pillars.forEach(p=>{const s=scores[p.key];lines.push(`• ${p.name}: ${fmt(s.percent)}% · ${level(s.percent).name}`);});
+ lines.push(`${b("Prioridade sugerida:")} ${priority.map(p=>p.name).join(" e ")}`);
+ const goal=state.open_answers.A02.trim();
+ if(goal)lines.push(`${b("Minha meta para 90 dias:")} ${clip(goal,200)}`);
+ const who=[state.participant.name,state.participant.role,state.participant.organization].map(v=>v.trim()).filter(Boolean).join(" · ");
+ if(who)lines.push("",who);
+ lines.push("","Código para o painel do avaliador (não edite):",`[PULSO:${shareCode()}]`);
+ return lines.join("\n");
+}
+function markShared(ch){if(!state.shared_via.includes(ch)){state.shared_via.push(ch);save();}}
+function shareWhatsApp(){
+ const a=document.createElement("a");
+ a.href=`https://wa.me/${waNumber()}?text=${encodeURIComponent(summaryText("whatsapp"))}`;
+ a.target="_blank";a.rel="noopener noreferrer";
+ document.body.appendChild(a);a.click();a.remove();
+ markShared("whatsapp");
+}
+function shareEmail(){
+ const to=validEmail(CONFIG.email)?CONFIG.email.trim():"";
+ const name=state.participant.name.trim();
+ const subject=`Diagnóstico PULSO${name?" — "+name:""}`;
+ const body=summaryText("email").replace(/\n/g,"\r\n");
+ const a=document.createElement("a");
+ a.href=`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+ document.body.appendChild(a);a.click();a.remove();
+ markShared("email");
+}
+function copyText(text){
+ if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+ return new Promise((resolve,reject)=>{
+  const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy")?resolve():reject();}catch(e){reject(e);}finally{ta.remove();}
+ });
+}
+function shareCopy(){
+ copyText(summaryText("copy")).then(()=>{toast("Resumo copiado. Cole onde preferir (LinkedIn, Teams, e-mail…).");markShared("copy");})
+  .catch(()=>toast("Não foi possível copiar automaticamente. Use o JSON ou o e-mail."));
+}
+
+/* ---------- eventos ---------- */
+function updateQuestionCount(){
+ const current=pillars[state.step-2];if(!current)return;
+ const count=current.questions.filter(q=>Number.isInteger(state.responses[q.id])).length;
+ const countNode=document.getElementById("q-count");
+ if(countNode)countNode.textContent=`${count} de 4 respondidas`;
+ const nextBtn=document.getElementById("question-next");
+ if(nextBtn)nextBtn.disabled=count<4;
+}
+function revealNext(qid){
+ const current=pillars[state.step-2];if(!current)return;
+ const ids=current.questions.map(q=>q.id),pos=ids.indexOf(qid);
+ const pending=id=>!Number.isInteger(state.responses[id]);
+ const nextId=ids.slice(pos+1).find(pending)||ids.find(pending);
+ const target=nextId?document.querySelector(`[data-qcard="${nextId}"]`):document.getElementById("question-next");
+ if(!target)return;
+ const r=target.getBoundingClientRect();
+ if(r.top>=0&&r.bottom<=window.innerHeight-24)return;
+ setTimeout(()=>target.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"center"}),160);
+}
+app.addEventListener("click",e=>{
+ const choice=e.target.closest("input[data-choice]");
+ if(choice&&e.target===choice){
+  const key=choice.dataset.choice;
+  if(state.qual[key]===choice.value){choice.checked=false;state.qual[key]="";save();}
+  return;
+ }
+ const el=e.target.closest("[data-action]");if(!el)return;
+ e.preventDefault();
+ const action=el.dataset.action;
+ if(action==="next"||action==="skip")next();
+ else if(action==="start")start();
+ else if(action==="fresh")fresh();
+ else if(action==="back")back();
+ else if(action==="restart")restart();
+ else if(action==="export")exportJSON();
+ else if(action==="print")window.print();
+ else if(action==="share-whatsapp")shareWhatsApp();
+ else if(action==="share-email")shareEmail();
+ else if(action==="share-copy")shareCopy();
+ else if(action==="send-now"){giveConsent(true);submitToSheet(true);}
+ else if(action==="home"){if(state.step===0)return;if(window.confirm("Voltar à abertura? Suas respostas continuam guardadas neste navegador.")){state.lastStep=state.step;state.step=0;app.innerHTML=layout();window.scrollTo({top:0,behavior:"instant"});save();}}
+});
+app.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.dataset.profile){state.participant[t.dataset.profile]=t.value;save();}
+ if(t.dataset.open){state.open_answers[t.dataset.open]=t.value;save();}
+});
+app.addEventListener("change",e=>{
+ const t=e.target;
+ const qid=t.dataset.question;
+ if(qid&&questionMap[qid]){
+  const n=Number(t.value);
+  if(Number.isInteger(n)&&n>=0&&n<=4){
+   state.responses[qid]=n;
+   t.closest(".question")?.classList.add("done");
+   updateQuestionCount();save();revealNext(qid);
+  }
+  return;
+ }
+ if(t.dataset.choice&&QUAL[t.dataset.choice]&&t.checked){
+  if(QUAL[t.dataset.choice].options.some(o=>o[0]===t.value)){state.qual[t.dataset.choice]=t.value;save();}
+  return;
+ }
+ if(t.dataset.qual&&QUAL[t.dataset.qual]){
+  const v=t.value;state.qual[t.dataset.qual]=QUAL[t.dataset.qual].options.some(o=>o[0]===v)?v:"";save();return;
+ }
+ if(t.id==="sharing"){state.sharing_consent=t.checked;save();}
+ if(t.id==="consent"){giveConsent(t.checked);}
+});
+
+restore();
+render(false);
+})();
+</script>
+</body>
+</html>
