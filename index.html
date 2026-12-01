@@ -349,7 +349,7 @@ const CONFIG={
  schedulingUrl:"https://calendar.app.google/MgoSF5pvHDiFAzjw8",  // Opcional: link https:// da sua agenda (Calendly, Google Agenda etc.)
  envio:{
   endpointUrl:"https://script.google.com/macros/s/AKfycbwxqf59ldJUcUsHQguBRBUg3hph97_UbHS_2pq1u2XIo1UHkGkpU-C1TcMY3jqFyis/exec",   // URL do App da Web do Google Apps Script (termina em /exec). Vazio = envio automático desligado.
-  privacyUrl:""     // Opcional: link https:// do seu aviso de privacidade completo.
+  privacyUrl:"https://professorsoares.github.io/pulso-diagnostico/privacidade.html"     // Opcional: link https:// do seu aviso de privacidade completo.
  },
  cta:{
   eyebrow:"Próximo passo · Conversa de devolutiva",
@@ -522,6 +522,7 @@ function validUrl(v){v=String(v||"").trim();return /^https:\/\/[^\s"'<>]+$/i.tes
 /* Endpoint do envio automático: https, ou um servidor local de teste. */
 function endpointUrl(){const v=String(CONFIG.envio&&CONFIG.envio.endpointUrl||"").trim();if(/…|\.\.\./.test(v))return "";/* ignora a URL de exemplo do guia */return validUrl(v)||(/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/[^\s"'<>]*$/i.test(v)?v:"");}
 function sheetEnabled(){return !!endpointUrl();}
+function privacyHref(){return validUrl(CONFIG.envio&&CONFIG.envio.privacyUrl);}
 function hashStr(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}
 function toB64(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(b=>{bin+=String.fromCharCode(b);});return btoa(bin);}
 function answered(s=state){return allIds.filter(id=>Number.isInteger(s.responses[id])).length;}
@@ -614,7 +615,7 @@ function topbar(){
  const stepText=state.step===0?"COMECE AQUI":state.step===6?"SEU RESULTADO":`ETAPA ${String(state.step).padStart(2,"0")} / 05`;
  return `<div class="topbar"><div class="topbar-left">Diagnóstico de maturidade</div><div class="topbar-right"><span>${stepText}</span><span class="pill">${ico("lock",12)} &nbsp;Local e privado</span></div></div>`;
 }
-function footer(){return `<footer class="footer"><span>© PULSO · Ferramenta experimental de autodiagnóstico</span><span>Os resultados não equivalem a auditoria ou certificação.</span></footer>`;}
+function footer(){const priv=privacyHref();return `<footer class="footer"><span>© PULSO · Ferramenta experimental de autodiagnóstico</span><span>Os resultados não equivalem a auditoria ou certificação.${priv?` · <a href="${safe(priv)}" target="_blank" rel="noopener noreferrer">Aviso de privacidade</a>`:""}</span></footer>`;}
 function resumeBanner(){
  if(state.lastStep<=0)return "";
  const done=state.lastStep===6;
@@ -683,7 +684,7 @@ function profile(){
    ${choiceGroup("team_size")}
   </div>
  </div>
- <div class="section-notice">${ico("lock",18)}<div><b>Privacidade em primeiro lugar.</b> Nada é enviado para servidores. Suas respostas ficam guardadas apenas neste navegador, para você não perder o progresso, e você pode apagá-las a qualquer momento em “Refazer diagnóstico”.</div></div>
+ <div class="section-notice">${ico("lock",18)}<div><b>Privacidade em primeiro lugar.</b> ${sheetEnabled()?"Suas respostas ficam guardadas neste navegador, para você não perder o progresso, e você pode apagá-las a qualquer momento em “Refazer diagnóstico”. Nada é enviado sem a sua autorização: no fim, você decide se quer enviá-las.":"Nada é enviado para servidores. Suas respostas ficam guardadas apenas neste navegador, para você não perder o progresso, e você pode apagá-las a qualquer momento em “Refazer diagnóstico”."}${privacyHref()?` <a href="${safe(privacyHref())}" target="_blank" rel="noopener noreferrer">Aviso de privacidade</a>.`:""}</div></div>
  ${stepActions(`<button class="btn btn-primary" data-action="next">Ir para as perguntas ${ico("arrow",18)}</button>`)}`;
 }
 function questionCard(q){
@@ -730,7 +731,7 @@ function responsible(){return CONFIG.mentor.name.trim()||"o responsável por est
 function consentText(){return `Autorizo o envio das minhas respostas e dos dados que informei para ${responsible()}, para receber uma análise do resultado e um possível contato sobre ela.`;}
 function consentDetails(){
  const mail=validEmail(CONFIG.email)?CONFIG.email.trim():"";
- const priv=validUrl(CONFIG.envio&&CONFIG.envio.privacyUrl);
+ const priv=privacyHref();
  return `<b>O que é enviado:</b> suas respostas, o resultado e os dados de identificação que você preencheu. <b>Para quê:</b> analisar o diagnóstico e conversar com você sobre ele. <b>Onde fica:</b> em uma planilha privada de ${safe(responsible())}, no Google. Os dados são usados apenas para essa finalidade, e você pode pedir a exclusão a qualquer momento${mail?` pelo e-mail <a href="mailto:${safe(mail)}">${safe(mail)}</a>`:" respondendo ao contato recebido"}.${priv?` <a href="${safe(priv)}" target="_blank" rel="noopener noreferrer">Leia o aviso de privacidade</a>.`:""} Sem a autorização, nada é enviado.`;
 }
 function sendBoxInner(){
